@@ -1,0 +1,228 @@
+<!-- Encuesta Superclásico con color naranja, espacio entre opciones, reset y firma -->
+<div id="encuesta-superclasico" class="encuesta-card" role="region" aria-labelledby="encuesta-title">
+  <h3 id="encuesta-title" class="title">¿Quién gana el Superclásico?</h3>
+
+  <form id="vote-form" class="vote-form">
+    <label class="option">
+      <input type="radio" name="option" value="Boca">
+      <span class="pill pill-boca">Boca</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="option" value="River">
+      <span class="pill pill-river">River</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="option" value="Empate">
+      <span class="pill pill-empate">Empate</span>
+    </label>
+
+    <button type="submit" id="vote-btn" class="btn primary">
+      <span class="btn-text">Votar</span>
+      <span class="spinner" aria-hidden="true"></span>
+    </button>
+  </form>
+
+  <div id="vote-msg" class="alert" style="display:none;"></div>
+
+  <div id="results" class="results" aria-live="polite">
+    <h4 class="subtitle">Resultados</h4>
+
+    <div class="result-row">
+      <div class="label"><span class="dot dot-boca"></span><span>Boca</span></div>
+      <div class="bar"><div class="fill fill-boca" id="bar-boca"></div></div>
+      <div class="pct" id="pct-boca">0%</div>
+    </div>
+
+    <div class="result-row">
+      <div class="label"><span class="dot dot-river"></span><span>River</span></div>
+      <div class="bar"><div class="fill fill-river" id="bar-river"></div></div>
+      <div class="pct" id="pct-river">0%</div>
+    </div>
+
+    <div class="result-row">
+      <div class="label"><span class="dot dot-empate"></span><span>Empate</span></div>
+      <div class="bar"><div class="fill fill-empate" id="bar-empate"></div></div>
+      <div class="pct" id="pct-empate">0%</div>
+    </div>
+
+    <div class="totals">Total de votos: <strong id="total-votes">0</strong></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="reset-btn" class="btn ghost">Resetear mi voto</button>
+  </div>
+
+  <div class="firma">Desarrollado por <strong>Misiones Online – DL</strong></div>
+</div>
+
+<style>
+:root{
+  --orange:#ff7a00;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(0,0,0,.08);
+  --bg:#fff;
+  --txt:#1a1a1a;
+  --muted:#5b6b7a;
+  --border:#e6e9ee;
+
+  --boca-1:#005DA8; --boca-2:#2a80d0;
+  --river-1:#C00000; --river-2:#e03a3a;
+  --emp-1:#8b8f98;  --emp-2:#b5bac2;
+
+  --accent:var(--orange);
+  --accent-2:#ff9933;
+
+  --success-bg:#f1f7e9; --success-bd:#cfe3b1;
+  --error-bg:#fdeaea;   --error-bd:#f3b1b1;
+}
+
+.encuesta-card{
+  max-width:640px;margin:12px auto;background:var(--bg);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--txt);
+}
+.title{margin:0 0 12px;font-size:1.4rem;font-weight:700;color:var(--orange);}
+.subtitle{margin:14px 0 8px;font-size:.95rem;color:var(--muted);}
+
+/* ---- opciones con espacio ---- */
+.vote-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;              /* espacio entre opciones */
+  margin-bottom:10px;
+}
+.option{
+  display:inline-block;
+  flex:1 1 30%;          /* 3 por fila si entra; luego bajan */
+  min-width:140px;
+}
+.option input{position:absolute;opacity:0;pointer-events:none;}
+.pill{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;padding:12px 14px;border-radius:999px;
+  border:2px solid var(--border);background:#f9fafb;
+  font-weight:600;letter-spacing:.2px;color:var(--txt);
+  cursor:pointer;transition:all .18s ease;
+}
+.pill:hover{border-color:var(--orange);background:#fff3e9;}
+.option input:checked + .pill{border-color:var(--orange);background:#fff0e1;color:#000;}
+.pill-boca::before,.pill-river::before,.pill-empate::before{content:'•';margin-right:8px;}
+.pill-boca::before{color:var(--boca-1);} .pill-river::before{color:var(--river-1);} .pill-empate::before{color:var(--emp-1);}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;
+  transition:transform .1s ease,box-shadow .15s ease,background .15s ease;
+  border:1px solid var(--border);
+}
+.btn.primary{
+  flex:1 1 100%;
+  background:linear-gradient(180deg,var(--orange),var(--accent-2));
+  color:#fff;border:none;
+}
+.btn.primary:hover{filter:brightness(1.05);}
+.btn.ghost{background:#fff;color:var(--muted);}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.6);border-top-color:#fff;border-radius:50%;display:none;animation:spin .75s linear infinite;}
+.loading .spinner{display:inline-block;} .loading .btn-text{opacity:.7;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.alert{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:.95rem;}
+.alert.ok{background:var(--success-bg);border:1px solid var(--success-bd);}
+.alert.err{background:var(--error-bg);border:1px solid var(--error-bd);}
+.results{margin-top:6px;}
+.result-row{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:10px 0;}
+.label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dot-boca{background:var(--boca-1);} .dot-river{background:var(--river-1);} .dot-empate{background:var(--emp-1);}
+.bar{height:16px;background:#eef2f7;border-radius:10px;overflow:hidden;border:1px solid #e3e8f1;}
+.fill{height:100%;width:0%;transition:width .45s ease;}
+.fill-boca{background:linear-gradient(90deg,var(--boca-1),var(--boca-2));}
+.fill-river{background:linear-gradient(90deg,var(--river-1),var(--river-2));}
+.fill-empate{background:linear-gradient(90deg,var(--emp-1),var(--emp-2));}
+.pct{text-align:right;font-weight:700;}
+.totals{margin-top:12px;color:var(--muted);}
+.actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
+.firma{margin-top:18px;padding-top:10px;text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);}
+@media(max-width:520px){.result-row{grid-template-columns:92px 1fr 48px;}}
+</style>
+
+<script>
+(function(){
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwfxz8rNLPtPr1r4g2A12uPO3lM5FUzS8ywrIPwwXtrxcNptLqoUwLOkuCnrzs9qLSgow/exec';
+  const key = 'encuesta_superclasico_voto';
+  const form = document.getElementById('vote-form');
+  const btn = document.getElementById('vote-btn');
+  const msg = document.getElementById('vote-msg');
+  const resetBtn = document.getElementById('reset-btn');
+
+  fetch(API_URL,{method:'GET'}).then(r=>r.json()).then(updateUI).catch(()=>{});
+  const yaVoto=localStorage.getItem(key);
+  if(yaVoto){deshabilitarFormulario('Ya votaste por: '+yaVoto+'. ¡Gracias!',true);}
+
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); if(localStorage.getItem(key))return;
+    const chosen=(new FormData(form)).get('option');
+    if(!chosen){mostrarMsg('Elegí una opción antes de votar.',true);return;}
+    btn.classList.add('loading');btn.disabled=true;
+
+    fetch(API_URL,{method:'POST',body:new URLSearchParams({option:chosen})})
+      .then(r=>r.json())
+      .then(d=>{
+        if(d&&d.ok){
+          localStorage.setItem(key,chosen);
+          deshabilitarFormulario('¡Gracias por votar! Registrado: '+chosen,true);
+          updateUI(d);
+        }else{
+          btn.disabled=false;btn.classList.remove('loading');
+          mostrarMsg((d&&d.error)?d.error:'No se pudo registrar el voto.',true);
+        }
+      })
+      .catch(()=>{
+        btn.disabled=false;btn.classList.remove('loading');
+        mostrarMsg('No se pudo registrar el voto. Verificá tu conexión.',true);
+      });
+  });
+
+  resetBtn.addEventListener('click',()=>{
+    localStorage.removeItem(key);
+    habilitarFormulario();
+    mostrarMsg('Tu voto fue reseteado localmente. Podés votar de nuevo.',false);
+  });
+
+  function updateUI(data){
+    if(!data||!data.totals)return;
+    const totals=data.totals,totalVotes=Number(data.totalVotes||0);
+    const g=n=>{const f=totals.find(t=>t.opcion===n);return f?Number(f.votos||0):0;}
+    setBar('boca',g('Boca'),totalVotes);
+    setBar('river',g('River'),totalVotes);
+    setBar('empate',g('Empate'),totalVotes);
+    document.getElementById('total-votes').textContent=String(totalVotes);
+  }
+  function setBar(id,val,tot){
+    const p=tot>0?Math.round((val/tot)*100):0;
+    document.getElementById('bar-'+id).style.width=p+'%';
+    document.getElementById('pct-'+id).textContent=p+'%';
+  }
+  function deshabilitarFormulario(txt,ok){
+    form.querySelectorAll('input').forEach(e=>e.disabled=true);
+    btn.disabled=true;btn.classList.remove('loading');
+    mostrarMsg(txt,!ok?true:false);
+  }
+  function habilitarFormulario(){
+    form.querySelectorAll('input').forEach(e=>e.disabled=false);
+    btn.disabled=false;btn.classList.remove('loading');
+    msg.style.display='none';
+  }
+  function mostrarMsg(t,err){
+    msg.style.display='block';
+    msg.textContent=t;
+    msg.className='alert '+(err?'err':'ok');
+  }
+})();
+</script>
+
