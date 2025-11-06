@@ -1,228 +1,326 @@
-<!-- Encuesta Superclásico con color naranja, espacio entre opciones, reset y firma -->
-<div id="encuesta-superclasico" class="encuesta-card" role="region" aria-labelledby="encuesta-title">
-  <h3 id="encuesta-title" class="title">¿Quién gana el Superclásico?</h3>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía | Testimonio de la joven de San Ignacio</title>
+  <style>
+    :root {
+      --bg: #0d141f;
+      --card: #121c2b;
+      --accent: #ff6b3d;
+      --accent-soft: rgba(255, 107, 61, 0.18);
+      --text: #f6fbff;
+      --muted: #9fb3c8;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 30px 60px rgba(4, 8, 15, 0.6);
+      --radius-lg: 28px;
+      --radius-sm: 14px;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
 
-  <form id="vote-form" class="vote-form">
-    <label class="option">
-      <input type="radio" name="option" value="Boca">
-      <span class="pill pill-boca">Boca</span>
-    </label>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(33, 52, 78, 0.65), transparent 55%),
+                  radial-gradient(circle at 90% 5%, rgba(255, 107, 61, 0.22), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px 80px;
+    }
 
-    <label class="option">
-      <input type="radio" name="option" value="River">
-      <span class="pill pill-river">River</span>
-    </label>
+    .infografia {
+      width: min(1020px, 100%);
+      background: rgba(9, 16, 27, 0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
 
-    <label class="option">
-      <input type="radio" name="option" value="Empate">
-      <span class="pill pill-empate">Empate</span>
-    </label>
+    header {
+      position: relative;
+      padding: 48px clamp(24px, 6vw, 60px) 40px;
+      background: linear-gradient(135deg, rgba(14, 29, 46, 0.95), rgba(12, 18, 32, 0.9));
+    }
 
-    <button type="submit" id="vote-btn" class="btn primary">
-      <span class="btn-text">Votar</span>
-      <span class="spinner" aria-hidden="true"></span>
-    </button>
-  </form>
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 107, 61, 0.28), transparent 55%);
+      pointer-events: none;
+    }
 
-  <div id="vote-msg" class="alert" style="display:none;"></div>
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 107, 61, 0.18);
+      color: var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255, 107, 61, 0.2);
+    }
 
-  <div id="results" class="results" aria-live="polite">
-    <h4 class="subtitle">Resultados</h4>
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      font-weight: 800;
+      max-width: 620px;
+    }
 
-    <div class="result-row">
-      <div class="label"><span class="dot dot-boca"></span><span>Boca</span></div>
-      <div class="bar"><div class="fill fill-boca" id="bar-boca"></div></div>
-      <div class="pct" id="pct-boca">0%</div>
-    </div>
+    .sub {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
 
-    <div class="result-row">
-      <div class="label"><span class="dot dot-river"></span><span>River</span></div>
-      <div class="bar"><div class="fill fill-river" id="bar-river"></div></div>
-      <div class="pct" id="pct-river">0%</div>
-    </div>
+    .grid {
+      display: grid;
+      gap: 28px;
+      padding: clamp(28px, 6vw, 60px);
+      background: rgba(13, 20, 31, 0.72);
+    }
 
-    <div class="result-row">
-      <div class="label"><span class="dot dot-empate"></span><span>Empate</span></div>
-      <div class="bar"><div class="fill fill-empate" id="bar-empate"></div></div>
-      <div class="pct" id="pct-empate">0%</div>
-    </div>
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
 
-    <div class="totals">Total de votos: <strong id="total-votes">0</strong></div>
-  </div>
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255, 107, 61, 0.08));
+      pointer-events: none;
+    }
 
-  <div class="actions">
-    <button type="button" id="reset-btn" class="btn ghost">Resetear mi voto</button>
-  </div>
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
 
-  <div class="firma">Desarrollado por <strong>Misiones Online – DL</strong></div>
-</div>
+    .panel p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
 
-<style>
-:root{
-  --orange:#ff7a00;
-  --radius:16px;
-  --shadow:0 8px 24px rgba(0,0,0,.08);
-  --bg:#fff;
-  --txt:#1a1a1a;
-  --muted:#5b6b7a;
-  --border:#e6e9ee;
+    .panel strong {
+      color: var(--text);
+    }
 
-  --boca-1:#005DA8; --boca-2:#2a80d0;
-  --river-1:#C00000; --river-2:#e03a3a;
-  --emp-1:#8b8f98;  --emp-2:#b5bac2;
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
 
-  --accent:var(--orange);
-  --accent-2:#ff9933;
+    .timeline-step {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
 
-  --success-bg:#f1f7e9; --success-bd:#cfe3b1;
-  --error-bg:#fdeaea;   --error-bd:#f3b1b1;
-}
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+      text-align: center;
+    }
 
-.encuesta-card{
-  max-width:640px;margin:12px auto;background:var(--bg);
-  border:1px solid var(--border);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:20px;
-  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-  color:var(--txt);
-}
-.title{margin:0 0 12px;font-size:1.4rem;font-weight:700;color:var(--orange);}
-.subtitle{margin:14px 0 8px;font-size:.95rem;color:var(--muted);}
+    .step-content {
+      background: rgba(10, 18, 29, 0.7);
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 1px solid rgba(255, 107, 61, 0.16);
+    }
 
-/* ---- opciones con espacio ---- */
-.vote-form{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;              /* espacio entre opciones */
-  margin-bottom:10px;
-}
-.option{
-  display:inline-block;
-  flex:1 1 30%;          /* 3 por fila si entra; luego bajan */
-  min-width:140px;
-}
-.option input{position:absolute;opacity:0;pointer-events:none;}
-.pill{
-  display:flex;align-items:center;justify-content:center;
-  width:100%;padding:12px 14px;border-radius:999px;
-  border:2px solid var(--border);background:#f9fafb;
-  font-weight:600;letter-spacing:.2px;color:var(--txt);
-  cursor:pointer;transition:all .18s ease;
-}
-.pill:hover{border-color:var(--orange);background:#fff3e9;}
-.option input:checked + .pill{border-color:var(--orange);background:#fff0e1;color:#000;}
-.pill-boca::before,.pill-river::before,.pill-empate::before{content:'•';margin-right:8px;}
-.pill-boca::before{color:var(--boca-1);} .pill-river::before{color:var(--river-1);} .pill-empate::before{color:var(--emp-1);}
+    .step-content h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;
-  transition:transform .1s ease,box-shadow .15s ease,background .15s ease;
-  border:1px solid var(--border);
-}
-.btn.primary{
-  flex:1 1 100%;
-  background:linear-gradient(180deg,var(--orange),var(--accent-2));
-  color:#fff;border:none;
-}
-.btn.primary:hover{filter:brightness(1.05);}
-.btn.ghost{background:#fff;color:var(--muted);}
-.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.6);border-top-color:#fff;border-radius:50%;display:none;animation:spin .75s linear infinite;}
-.loading .spinner{display:inline-block;} .loading .btn-text{opacity:.7;}
-@keyframes spin{to{transform:rotate(360deg)}}
+    .highlight-card {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 12px;
+    }
 
-.alert{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:.95rem;}
-.alert.ok{background:var(--success-bg);border:1px solid var(--success-bd);}
-.alert.err{background:var(--error-bg);border:1px solid var(--error-bd);}
-.results{margin-top:6px;}
-.result-row{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:10px 0;}
-.label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;}
-.dot{width:10px;height:10px;border-radius:50%;}
-.dot-boca{background:var(--boca-1);} .dot-river{background:var(--river-1);} .dot-empate{background:var(--emp-1);}
-.bar{height:16px;background:#eef2f7;border-radius:10px;overflow:hidden;border:1px solid #e3e8f1;}
-.fill{height:100%;width:0%;transition:width .45s ease;}
-.fill-boca{background:linear-gradient(90deg,var(--boca-1),var(--boca-2));}
-.fill-river{background:linear-gradient(90deg,var(--river-1),var(--river-2));}
-.fill-empate{background:linear-gradient(90deg,var(--emp-1),var(--emp-2));}
-.pct{text-align:right;font-weight:700;}
-.totals{margin-top:12px;color:var(--muted);}
-.actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
-.firma{margin-top:18px;padding-top:10px;text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);}
-@media(max-width:520px){.result-row{grid-template-columns:92px 1fr 48px;}}
-</style>
+    .highlight {
+      background: rgba(10, 18, 29, 0.65);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
 
-<script>
-(function(){
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwfxz8rNLPtPr1r4g2A12uPO3lM5FUzS8ywrIPwwXtrxcNptLqoUwLOkuCnrzs9qLSgow/exec';
-  const key = 'encuesta_superclasico_voto';
-  const form = document.getElementById('vote-form');
-  const btn = document.getElementById('vote-btn');
-  const msg = document.getElementById('vote-msg');
-  const resetBtn = document.getElementById('reset-btn');
+    .highlight span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
 
-  fetch(API_URL,{method:'GET'}).then(r=>r.json()).then(updateUI).catch(()=>{});
-  const yaVoto=localStorage.getItem(key);
-  if(yaVoto){deshabilitarFormulario('Ya votaste por: '+yaVoto+'. ¡Gracias!',true);}
+    .highlight strong {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
 
-  form.addEventListener('submit',e=>{
-    e.preventDefault(); if(localStorage.getItem(key))return;
-    const chosen=(new FormData(form)).get('option');
-    if(!chosen){mostrarMsg('Elegí una opción antes de votar.',true);return;}
-    btn.classList.add('loading');btn.disabled=true;
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      border-left: 3px solid rgba(255, 107, 61, 0.4);
+      padding-left: 18px;
+      margin: 18px 0 0;
+    }
 
-    fetch(API_URL,{method:'POST',body:new URLSearchParams({option:chosen})})
-      .then(r=>r.json())
-      .then(d=>{
-        if(d&&d.ok){
-          localStorage.setItem(key,chosen);
-          deshabilitarFormulario('¡Gracias por votar! Registrado: '+chosen,true);
-          updateUI(d);
-        }else{
-          btn.disabled=false;btn.classList.remove('loading');
-          mostrarMsg((d&&d.error)?d.error:'No se pudo registrar el voto.',true);
-        }
-      })
-      .catch(()=>{
-        btn.disabled=false;btn.classList.remove('loading');
-        mostrarMsg('No se pudo registrar el voto. Verificá tu conexión.',true);
-      });
-  });
+    .footer {
+      padding: 28px clamp(24px, 6vw, 60px) 44px;
+      background: rgba(10, 16, 25, 0.86);
+      display: grid;
+      gap: 26px;
+    }
 
-  resetBtn.addEventListener('click',()=>{
-    localStorage.removeItem(key);
-    habilitarFormulario();
-    mostrarMsg('Tu voto fue reseteado localmente. Podés votar de nuevo.',false);
-  });
+    .alerta {
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, rgba(255, 107, 61, 0.22), transparent 55%), rgba(45, 23, 21, 0.8);
+      border: 1px solid rgba(255, 107, 61, 0.32);
+      padding: 22px 26px;
+    }
 
-  function updateUI(data){
-    if(!data||!data.totals)return;
-    const totals=data.totals,totalVotes=Number(data.totalVotes||0);
-    const g=n=>{const f=totals.find(t=>t.opcion===n);return f?Number(f.votos||0):0;}
-    setBar('boca',g('Boca'),totalVotes);
-    setBar('river',g('River'),totalVotes);
-    setBar('empate',g('Empate'),totalVotes);
-    document.getElementById('total-votes').textContent=String(totalVotes);
-  }
-  function setBar(id,val,tot){
-    const p=tot>0?Math.round((val/tot)*100):0;
-    document.getElementById('bar-'+id).style.width=p+'%';
-    document.getElementById('pct-'+id).textContent=p+'%';
-  }
-  function deshabilitarFormulario(txt,ok){
-    form.querySelectorAll('input').forEach(e=>e.disabled=true);
-    btn.disabled=true;btn.classList.remove('loading');
-    mostrarMsg(txt,!ok?true:false);
-  }
-  function habilitarFormulario(){
-    form.querySelectorAll('input').forEach(e=>e.disabled=false);
-    btn.disabled=false;btn.classList.remove('loading');
-    msg.style.display='none';
-  }
-  function mostrarMsg(t,err){
-    msg.style.display='block';
-    msg.textContent=t;
-    msg.className='alert '+(err?'err':'ok');
-  }
-})();
-</script>
+    .alerta h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
 
+    .alerta ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .nota {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .timeline-step {
+        grid-template-columns: 1fr;
+      }
+      .step-label {
+        justify-self: start;
+      }
+      body {
+        padding-top: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="infografia" role="article" aria-labelledby="titulo-infografia">
+    <header>
+      <div class="badge">Caso San Ignacio · Octubre 2023</div>
+      <h1 id="titulo-infografia">La ruta del abuso denunciado por una joven de 18 años</h1>
+      <p class="sub">Relato cronológico y claves del testimonio que involucra a cinco hombres en un camping de San Ignacio, Misiones, y las denuncias de amenazas posteriores.</p>
+    </header>
+
+    <section class="grid" aria-label="Resumen del caso">
+      <div class="panel">
+        <h2>Confianza aprovechada</h2>
+        <p>La joven conoció a su principal victimario a través de amistades. El hombre ganó su confianza en reuniones sociales, donde comenzó a prestarle dinero y luego la presionó con la deuda.</p>
+        <p>Cuando la deuda creció, la obligó a vender <strong>cocaína</strong> para saldarla y luego la captó con la promesa de un trabajo mejor pago en Loreto.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Escalada hacia el abuso</h2>
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="step-label">Oferta</div>
+            <div class="step-content">
+              <h3>Traslado al camping</h3>
+              <p>El agresor la citó en el camping “La Familia”. Allí insistió con la nueva oferta laboral y la convenció de subir al auto para “acercarla”.</p>
+              <p class="quote">“Ahí me empezó a dar bebida… empecé a marearme”.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-label">26 Oct</div>
+            <div class="step-content">
+              <h3>Drogada y abusada</h3>
+              <p>Relató haber sentido un pinchazo y despertar rodeada de <strong>cinco hombres</strong>. Se levantó con dolor y sangrado, confirmados luego por examen forense.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-label">Rescate</div>
+            <div class="step-content">
+              <h3>Alerta al padre</h3>
+              <p>Logró comunicarse con su padre, el suboficial Claudio Benítez, quien llegó con apoyo policial y la encontró junto a tres hombres, entre ellos un sargento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Testimonio del padre</h2>
+        <p>Benítez recibió mensajes desesperados mientras cumplía servicio el día de las elecciones. Al llegar al camping con un móvil policial, halló a su hija y denunció irregularidades en el procedimiento.</p>
+        <div class="highlight-card">
+          <div class="highlight">
+            <span>Intervinientes</span>
+            <strong>3 hombres presentes</strong>
+            <p class="quote">Uno de ellos, sargento Carlos Díaz, señalado como custodio municipal.</p>
+          </div>
+          <div class="highlight">
+            <span>Pruebas</span>
+            <strong>Examen forense positivo</strong>
+            <p class="quote">Confirmó lesiones compatibles con abuso sexual.</p>
+          </div>
+        </div>
+        <p class="quote">“Golpeó varias veces la puerta diciendo ‘Policía de Misiones’… cuando entramos, ya estaban vestidos”.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Amenazas posteriores</h2>
+        <p>El agresor, identificado como “Coqui”, la presionó para que regresara al trabajo. Le mostró fotos de sus hermanos y le advirtió que “se los llevarían” si no obedecía.</p>
+        <p class="quote">“Si yo no regresaba, sentía que le iban a llevar a mi hermanita”.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="alerta" role="note">
+        <h3>Situación actual denunciada</h3>
+        <ul>
+          <li><strong>Sin detenidos</strong> a pesar de la confirmación médica del abuso.</li>
+          <li>La familia reclama asistencia psicológica y protección estatal, inexistentes hasta el momento.</li>
+          <li>El padre asegura que no se investigaron las supuestas drogas eliminadas en el lugar.</li>
+        </ul>
+      </div>
+      <p class="nota">Infografía basada en declaraciones difundidas por Crónica TV y A24. Última actualización: noviembre 2023.</p>
+    </footer>
+  </article>
+</body>
+</html>
